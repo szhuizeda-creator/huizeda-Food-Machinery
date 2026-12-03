@@ -1,0 +1,6 @@
+*.bak-*
+*.bak
+KEYWORDS_GUIDE.md
+seo-geo-keywords-map.json
+.DS_Store
+Thumbs.db
