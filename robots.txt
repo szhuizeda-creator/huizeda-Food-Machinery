@@ -1,16 +1,4 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: *
 Allow: /
 
-Sitemap: https://huizeda.com/sitemap.xml
+Sitemap: /sitemap/index.html
