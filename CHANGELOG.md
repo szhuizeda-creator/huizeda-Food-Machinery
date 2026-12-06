@@ -1,3 +1,13 @@
+## v3.8 (2026-12-06) — 六语首页排版统一
+- 以本地英文首页的手动修改为基础，将视觉调整推广至全部 6 种语言（en/zh/ar/es/pt/ru）。
+- 选机指南区（How to Choose the Right Food Processing Machine）由 6 个卡片改为整齐的编号列表：橙色序号 1~6 + 加粗标题 + 正文，浅蓝底、逐行左对齐。阿语 RTL 布局下编号右对齐。
+- 复用各语言页原有的本地化文案，未新增或改写译文。
+- 隐藏顶部 TikTok 社交图标；隐藏页脚 Norton / Trustpilot 徽章。
+- 修正英文页原先 tweaker 拖拽导致的阶梯状错位排版，改为稳健 CSS（按 row id 定位 + CSS counter），不受内容高度与外部结构影响。
+- 移除英文页遗留的 HTML Visual Tweaker 规则块（其页脚文案已固化在源码中，移除无损失）。
+- 涉及文件：index.html、zh/index.html、ar/index.html、es/index.html、pt/index.html、ru/index.html（共 6 个首页）。
+- GitHub 提交 3d192bd；Cloudflare Workers Builds 于 2026-12-06 03:29 UTC 构建成功。
+
 ## v3.5 — 2026-12-05 17:40
 - 对标公司(Newin/郑州新因)文字残留清理（用户要求"文件文字/关键词/预埋词一并删除"，图片由用户后期手动处理）：
   - SEO meta：twitter:site/creator 的 @cnnewin → Huizeda 域名（2,994 处）；article:publisher/author 的 facebook/cnnewin、newinzhang 整标签删除（348 处）。
