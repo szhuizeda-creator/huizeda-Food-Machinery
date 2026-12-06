@@ -1285,6 +1285,55 @@ button[type=submit],input[type=submit],.wpforms-submit{
 })();
 </script>
 
+<!-- HUIZEDA_UNIFORM:START -->
+<style id="huizeda-uniform-styles">
+/* 选机指南区：6卡片改为整齐编号列表 */
+#row-1706896006 {
+  display: block !important;
+  counter-reset: hzguide !important;
+}
+#row-1706896006 > .col {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100% !important;
+  margin-bottom: 14px !important;
+}
+#row-1706896006 .col-inner {
+  background-color: #f1f5fb !important;
+  border-radius: 8px !important;
+  padding: 14px 20px !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+/* 隐藏卡片图标 */
+#row-1706896006 .icon-box-img,
+#row-1706896006 .icon-box-img img { display: none !important; }
+/* 文字区：编号 + 标题加粗，正文同排 */
+#row-1706896006 .icon-box-text,
+#row-1706896006 .icon-box-text .text,
+#row-1706896006 .icon-box-text p {
+  text-align: left !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.7 !important;
+}
+#row-1706896006 .icon-box-text p::before {
+  counter-increment: hzguide !important;
+  content: counter(hzguide) ". " !important;
+  font-weight: 700 !important;
+  color: #F57C00 !important;
+}
+#row-1706896006 .icon-box-text p strong { font-weight: 700 !important; }
+/* 隐藏顶部 TikTok 图标 */
+i.icon-tiktok,
+a.icon.plain:has(> i.icon-tiktok) { display: none !important; }
+/* 隐藏页脚 Norton / Trustpilot 徽章 */
+.norton-badge,
+.norton-badge-link,
+.trustpilot-widget { display: none !important; }
+/* 页脚联系信息区：仅为对齐留白，不改写本地化文案 */
+</style>
+<!-- HUIZEDA_UNIFORM:END -->
 </head>
 
 
