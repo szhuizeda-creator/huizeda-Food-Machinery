@@ -1,3 +1,13 @@
+## v3.9 (2026-12-10) — 接入免费访问统计
+- 全站 1,561 个 HTML 页面在 </body> 前插入两段统计脚本，覆盖全部语言与所有栏目页：
+  - Cloudflare Web Analytics（beacon.min.js + data-cf-beacon token）：PV/UV、来源、国家/地区、设备、Core Web Vitals。
+  - Microsoft Clarity（项目 ID zqslxje1z0）：热力图、点击图、会话回放、rage click 检测。
+- 两段脚本带唯一注释标记 hz-analytics-v39-start / end，便于幂等重跑与后续回滚。
+- 仅新增统计脚本，不改动任何页面内容、样式、图片 src 或 Web3Forms 表单逻辑；继承 v3.8 六语排版统一与 v3.7 全部状态。
+- 修复：英文首页 v3.7 遗留的源站 Cloudflare 统计脚本（旧 token 2257b5a4…，指向本地 _ext 副本，数据发往源站账号）已移除，避免与本站统计重复请求；其余 1,560 页无此遗留。
+- 数据需在站点重新部署并开始产生访问后，于 Cloudflare Dashboard / Clarity Dashboard 查看。
+- 生成脚本：E:/WorkBuddy/_scripts/huizeda_v39_插入统计脚本.py
+
 ## v3.8 (2026-12-06) — 六语首页排版统一
 - 以本地英文首页的手动修改为基础，将视觉调整推广至全部 6 种语言（en/zh/ar/es/pt/ru）。
 - 选机指南区（How to Choose the Right Food Processing Machine）由 6 个卡片改为整齐的编号列表：橙色序号 1~6 + 加粗标题 + 正文，浅蓝底、逐行左对齐。阿语 RTL 布局下编号右对齐。
@@ -111,3 +121,15 @@
 - 上线后在浏览器实测表单提交，确认 `sz_Huizeda_tech@163.com` 收到询盘邮件
 - 剩余 1,821 处失效引用（目标站本身缺失的图片/PDF）未在本次处理
 - Logo 图片仍为原站图形文件（文件名不含 huizeda），如需换品牌 Logo 需单独替换
+
+
+## v3.9 补丁 - 产品分类图独立化（2026-12-11）
+- 需求：首页 8 张产品分类图可单独更换/单独改尺寸，不再"改一张八张一起变"。
+- 根因：源站 Flatsome 主题全局 CSS `.box-image{min-width:327px!important;width:327px!important;}` 统一锁死宽度。
+- 改动（覆盖 v3.9，六语首页均处理）：
+  - 8 个 img 各加唯一 class `hz-cat-img-1` 至 `hz-cat-img-8`；
+  - 8 个 .box-image 容器各加唯一 class `hz-cat-box-1` 至 `hz-cat-box-8`；
+  - /body 前注入独立 CSS 块 HZ-CAT-INDEPENDENT-START/END：`min-width:0!important;width:327px!important;` 保留原外观但允许单张独立缩放。
+- 使用：换图改对应 `img.hz-cat-img-N` 的 src；改尺寸改 `.hz-cat-box-N` 的 width。
+- 验收：浏览器实测 6 语首页标识齐全；单独设第 3 张 180px 仅第 3 张变化、其余 7 张不变；统计 beacon 仍每页 1 个。
+- 脚本：E:/WorkBuddy/_scripts/huizeda_v39_分类图独立化.py；测试：E:/WorkBuddy/_tools/PointTest/huizeda_cat_verify.mjs。
