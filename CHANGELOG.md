@@ -1,3 +1,13 @@
+## v3.9.1 (2026-12-12) — 全站删除 WhatsApp 菜单项 + 六语 tweaker 规则同步
+- 以 zh 首页为准，删除导航「服务支持」下拉及移动端侧边栏中的 WhatsApp 菜单项（menu-item-17209，含橙色"反馈/Comentarios"按钮 menu-item-17960），六语全部页面生效。
+- Email 支持块（menu-item-17207/17208）与邮箱 sz_Huizeda_tech@163.com 完整保留。
+- 覆盖范围：六语（en/zh/ar/es/pt/ru）首页 + 全部内页（about-us/faq/cart/产品页等），共涉及 979 个 HTML 文件。feedback 页因该菜单项带 current-menu-ancestor/active 额外 class 单独处理。
+- 全站校验：除回滚备份目录外，所有 HTML 已无 menu-item-17209 残留；浏览器渲染确认 WhatsApp 图标数=0、Email 块与邮箱链接保留、tweaker 规则 28 条不变。
+- 同时推送此前仅本地的六语 tweaker 规则同步（28 条规则按语言翻译，4 张分类图资源包 html-tweaker-assets/）。
+- 回滚备份：v3.9/_backup_pre_WA_delete/（6 个语言首页原始文件）。
+- 生成脚本：E:/WorkBuddy/_scripts/huizeda_删除WhatsApp_全站.py、huizeda_删除WhatsApp_剩余6页_v2.py、huizeda_tweaker同步五语.py
+- 校验脚本：E:/WorkBuddy/_tools/PointTest/huizeda_WA_delete_verify.mjs
+
 ## v3.9 (2026-12-10) — 接入免费访问统计
 - 全站 1,561 个 HTML 页面在 </body> 前插入两段统计脚本，覆盖全部语言与所有栏目页：
   - Cloudflare Web Analytics（beacon.min.js + data-cf-beacon token）：PV/UV、来源、国家/地区、设备、Core Web Vitals。
@@ -133,3 +143,36 @@
 - 使用：换图改对应 `img.hz-cat-img-N` 的 src；改尺寸改 `.hz-cat-box-N` 的 width。
 - 验收：浏览器实测 6 语首页标识齐全；单独设第 3 张 180px 仅第 3 张变化、其余 7 张不变；统计 beacon 仍每页 1 个。
 - 脚本：E:/WorkBuddy/_scripts/huizeda_v39_分类图独立化.py；测试：E:/WorkBuddy/_tools/PointTest/huizeda_cat_verify.mjs。
+
+
+### v3.9 上线记录（2026-12-12）
+- GitHub 提交：`73c94ab` release: v3.9 全站统计脚本 + 六语首页产品分类图独立化（1,562 文件变更，17,369 插入 / 1,657 删除）。
+- 推送：`487c935..73c94ab main -> main`，仓库 szhuizeda-creator/huizeda-Food-Machinery。
+- Cloudflare：`Workers Builds: huizeda-food-machinery` completed / success（构建 ID 35b86e2e-80ec-4df7-a03f-14161e182498，2026-12-11T16:57:25Z）。
+- 线上域名：https://huizeda-food-machinery.szhuizeda.workers.dev （命令行受代理 502 影响无法直连验证，需浏览器目视确认）。
+
+## v3.9 补丁 — 六语首页年份统一10年 + 前4张分类图换实物彩图（2026-12-12）
+- 需求：以截图中文页为准，六语首页统一「10年以上经验」，前4张分类线稿图换为实物彩图。
+- 年份：13→10，覆盖正文 Hero + meta description（EN/ZH/AR/ES/PT/RU）；严格保留「自2013年起」公司成立年。
+- 图片（六语同步）：
+  - bone-saw-machine-line → NW-250CE-Tabletop-Stainless-Steel-Bone-Saw-Machine-327x327.webp
+  - Commercial-Meat-Cutting-Machines-327 → QSJ-A-MEAT-CUTTING-MACHINE-327x327.jpg
+  - Meat-Grinder.webp → commercial-meat-grinder-JR-250-327x327.jpg
+  - meat-slicer-line → HB-350-Floor-Frozen-meat-slicers-327x327.webp
+- 脚本：E:/WorkBuddy/_scripts/huizeda_v39_六语改10年换实物图.py（幂等）
+- 验收：E:/WorkBuddy/_tools/PointTest/huizeda_v39_六语年份图片验收.mjs — 六语全部 PASS：年份10年、4张实物图全部加载无裂图、beacon每页1个、hz-cat标识与独立CSS完好。
+- 状态：仅本地 v3.9，尚未推送 GitHub / Cloudflare。
+
+
+## v3.9 补丁 — HTML Tweaker 28条改动同步六语（2026-12-12）
+- 需求：用户在 zh/index.html 通过可视化工具(HTML Tweaker)保存了28条改动，以 zh 为基准智能同步到其他五语。
+- 发现：改动以运行时规则形式保存在 `html-tweaker-persisted-rules` script（28条）+ `html-tweaker-persisted-runtime` 运行时脚本 + `html-tweaker-assets/` 4张PNG；此前文件对比看不到差异是因规则运行时生效、静态源码未变。
+- 回弹根因：tweaker 运行时脚本只执行 textContent/imageSource 两类规则，忽略 deleted/properties；且预览面板编辑态会给 html 加 `data-html-tweaker-active` 属性导致规则跳过——这是用户看到"改动又回弹"的原因。
+- 同步内容（六语）：
+  - 4张分类图换为用户上传的实物PNG（骨锯/切肉/绞肉/切片），资源包复制到六语各自 html-tweaker-assets/ 目录。
+  - 12条文字规则按各语翻译适配：公司地址郑州→深圳、机械→科技、成立年 2013→2010、CTA 去 emoji 简化、菜单"全球客户与出口案例"→"出口案例"、"服务与支持"→"服务支持"等。
+  - 13条删除规则 + properties 照搬；runtime 从 zh 原样复制。
+  - 成立年份按用户确认统一为 2010。
+- 脚本：E:/WorkBuddy/_scripts/huizeda_tweaker同步五语.py（幂等）
+- 验收：六语 28条规则齐全、选择器全部匹配、4张新图 src 命中且 HTTP 200、文字译文正确、年份2010、删除项生效；截图 E:/WorkBuddy/_tools/PointTest/_tweaker同步截图/。
+- 状态：仅本地 v3.9，尚未推送 GitHub / Cloudflare。
