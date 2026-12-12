@@ -1,3 +1,9 @@
+## v3.9.3 (2026-12-12) — 修复多语言切换失效（选择后一直英文）
+- 根因：六语首页语言下拉的 option value 被写死为 `null/xxx`（如 `null/zh/index.html`），且静态 select 未绑定 change 跳转，导致选择后跳转到无效地址，页面停留英文。
+- 修复：将 6 个坏链接改为绝对根路径（`/zh/index.html` 等）；给语言下拉补 `onchange="location.href=this.value"` 跳转。六语全部生效。
+- 验收：六语语言下拉坏链接 0，选择中文均正确跳转至 `/zh/index.html`（lang=zh）。
+- 备份：v3.9/_backup_pre_langfix/。
+
 ## v3.9.2 (2026-12-12) — tweaker 规则固化进源码，修复"显示不一致 + 网站慢"
 - 根因：tweaker 规则仅存在运行时（persisted-rules JSON + MutationObserver runtime），线上浏览器执行不稳定，导致显示原始文字（Since 2013 / Get Free Quote 等），与中文版不一致；且 runtime 循环导致页面卡顿。
 - 修复：将 28 条 tweaker 规则（删除/文字/图片/样式）真实写入六语首页 HTML 源码；移除 persisted-rules 与 persisted-runtime 脚本，彻底消除 DOM 循环。
