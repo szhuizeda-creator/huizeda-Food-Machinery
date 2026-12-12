@@ -1,3 +1,9 @@
+## v3.9.2 (2026-12-12) — tweaker 规则固化进源码，修复"显示不一致 + 网站慢"
+- 根因：tweaker 规则仅存在运行时（persisted-rules JSON + MutationObserver runtime），线上浏览器执行不稳定，导致显示原始文字（Since 2013 / Get Free Quote 等），与中文版不一致；且 runtime 循环导致页面卡顿。
+- 修复：将 28 条 tweaker 规则（删除/文字/图片/样式）真实写入六语首页 HTML 源码；移除 persisted-rules 与 persisted-runtime 脚本，彻底消除 DOM 循环。
+- 结果：六语首页打开即正确显示（2010、各语按钮/菜单/标语、4 张实物分类图）；runtime 移除后加载不再卡死。
+- 备份：v3.9/_backup_pre_solidify/（6 个语言首页原始文件）。
+
 ## v3.9.1 (2026-12-12) — 全站删除 WhatsApp 菜单项 + 六语 tweaker 规则同步
 - 以 zh 首页为准，删除导航「服务支持」下拉及移动端侧边栏中的 WhatsApp 菜单项（menu-item-17209，含橙色"反馈/Comentarios"按钮 menu-item-17960），六语全部页面生效。
 - Email 支持块（menu-item-17207/17208）与邮箱 sz_Huizeda_tech@163.com 完整保留。
