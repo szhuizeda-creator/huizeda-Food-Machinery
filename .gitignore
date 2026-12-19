@@ -1,0 +1,5 @@
+# 本地回滚备份目录，不推送到线上
+_backup_pre_WA_delete/
+_backup_pre_langfix/
+_backup_pre_solidify/
+_langtest/

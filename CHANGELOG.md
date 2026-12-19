@@ -1,3 +1,34 @@
+## v4.0 (2026-12-19) — SEO 体检 P0/P1/P2 全量修复
+
+基于 v3.9 完整副本（4,762 文件）执行 SEO 体检报告的全部修复项。v3.9 原样保留作为回滚源，本版本仅在 v4.0 内修改。
+
+修复项（基于 `E:/WorkBuddy/独立站工作台/SEO体检-2026-12/Huizeda独立站SEO体检报告-20261219.html`）：
+
+| 级别 | 项目 | 改动 | 影响面 |
+|---|---|---|---|
+| P0 | meta content 污染清理 | 去除 `<meta>` content 值开头的 `../../`/`../` 相对前缀与结尾的 `/index.html` 后缀 | 47,054 处 / 1,579 页 |
+| P1 | canonical 绝对化 | 相对路径 → 站点绝对 URL，去末尾 `index.html` | 与 hreflang 合计 12,614 处 |
+| P1 | hreflang 绝对化 | 六语 alternate 标签全部改为绝对 URL（en/es/ar/pt/ru/zh/x-default） | 同上 |
+| P1 | og:url 绝对化 | `<meta property="og:url">` 改为绝对 URL | 1,579 处 |
+| P1 | 标准 sitemap.xml | 新增 urlset（含 lastmod），1,519 条 URL，排除 cart/checkout/wp-admin/wp-content 等非内容目录 | 新增文件 |
+| P1 | robots.txt | Sitemap 指向 `/sitemap/index.html` → `https://huizeda-food-machinery.szhuizeda.workers.dev/sitemap.xml` | 1 处 |
+| P2 | 首页 description 重写 | 改为规范 B2B 描述（实体/能力/资质/客户规模） | 1 处 |
+| P0 | og:type 类型词恢复 | 原始值被写坏成 `../index.html`（如 `../article/index.html`→类型词丢失），清理后残留的 `index.html` 按页面类型恢复（首页 website / 产品 product / 普通页 article） | 218 个页面 |
+| P0 | 空坏 description 补全 | 3 个产品页（en/es/pt 的 electric-ice-block-crusher-machine）原始 description 就是 `../../index.html` 无文本，按产品名补全英/西/葡三语描述 | 3 页 / 9 个标签 |
+| P2 | FAQPage 结构化数据 | 产品页从正文 `Q:/A:` 文本提取问答注入 `FAQPage` JSON-LD | 27 个产品页 |
+
+明确未改动（安全边界）：
+- `img src` / `a href` / `script src` / `link stylesheet` 等正常静态化路径一律保留，避免裂图与链接失效。
+- 页面可视内容、导航、CSS、JS 未改动。
+- 每文件修改前后标签计数校验（meta/link/img/a 必须相等，script 不得减少），0 文件因校验失败被跳过。
+
+生成脚本：`E:/WorkBuddy/独立站工作台/SEO体检-2026-12/fix_seo_v4.py`（幂等，支持 --dry-run）、`fix_bad_descriptions.py`（幂等）。
+验证脚本：`E:/WorkBuddy/独立站工作台/SEO体检-2026-12/verify_seo_v4.py`。
+最终验收：27/27 项通过；全站 `meta content="index.html"` 残留 = 0。
+回滚：删除 v4.0、恢复使用 v3.9 即可。
+
+---
+
 ## v3.9.3 (2026-12-12) — 修复多语言切换失效（选择后一直英文）
 - 根因：六语首页语言下拉的 option value 被写死为 `null/xxx`（如 `null/zh/index.html`），且静态 select 未绑定 change 跳转，导致选择后跳转到无效地址，页面停留英文。
 - 修复：将 6 个坏链接改为绝对根路径（`/zh/index.html` 等）；给语言下拉补 `onchange="location.href=this.value"` 跳转。六语全部生效。
